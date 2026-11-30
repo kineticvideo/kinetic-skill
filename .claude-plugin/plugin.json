@@ -1,0 +1,9 @@
+{
+  "name": "kinetic",
+  "description": "Make narrated motion-graphics videos (YouTube explainers and shorts) with your own coding agent: research, script, style, scene-by-scene design, review and export, with a live studio in your browser.",
+  "version": "1.0.0",
+  "author": { "name": "Kinetic" },
+  "homepage": "https://kineticvideo.app",
+  "license": "MIT",
+  "keywords": ["video", "motion graphics", "youtube", "shorts", "explainer", "animation", "narration"]
+}

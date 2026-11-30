@@ -1,0 +1,11 @@
+{
+  "name": "kinetic",
+  "owner": { "name": "Kinetic" },
+  "plugins": [
+    {
+      "name": "kinetic",
+      "source": "./",
+      "description": "Make narrated motion-graphics videos with your own coding agent."
+    }
+  ]
+}
