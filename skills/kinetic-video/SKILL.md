@@ -5,6 +5,17 @@ description: Make a narrated motion-graphics video (a YouTube explainer or a ver
 
 # Making a video with Kinetic
 
+**Kinetic has moved to a connector.** Before anything else, check whether Kinetic's MCP tools are
+available to you (a `guide` or `new_project` tool from a server named kinetic). If they are, use them
+and follow Kinetic's guide instead of this file. If they aren't, tell the person this skill is retired
+and that Kinetic now works as a connector: they add https://kineticvideo.app/api/mcp to their AI
+(steps for Claude, ChatGPT, Claude Code and Codex at https://kineticvideo.app/connect), sign in with
+Google, then ask again. In Claude Code that's
+`claude mcp add --transport http kinetic https://kineticvideo.app/api/mcp`, then `/mcp` to sign in,
+then a new session. Don't install the `kinetic` command line tool: it no longer works.
+
+## The old workflow (for reference only)
+
 Kinetic is a local video studio for coding agents: you write each scene as Canvas code timed to the
 narration's words, and the `kinetic` command voices, checks, shows and renders it. The person you
 work with is the **creator**. You do the research, writing and design; they approve each stage and

@@ -1,5 +1,13 @@
 # Kinetic: narrated motion-graphics videos, made by your own coding agent
 
+> **This skill is retired.** Kinetic now works as a connector inside the AI you already use:
+> Claude (claude.ai and the app), ChatGPT, Claude Code and Codex. Nothing to install, no API keys,
+> and you watch your video come together in the Kinetic studio.
+> **[Connect your AI →](https://kineticvideo.app/connect)**
+>
+> The `kinetic` command line tool (npm `kineticvideo`) no longer connects to Kinetic's servers.
+> The notes below are kept for reference.
+
 Kinetic turns Claude Code (or another coding agent) into a motion-graphics studio. Give it a topic
 and it researches it, proposes a structure, writes the script with you, then designs every scene as
 animated graphics timed to the narration, checks its own work and exports an MP4. You watch the
