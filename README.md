@@ -1,65 +1,125 @@
-# Kinetic: narrated motion-graphics videos, made by your own coding agent
+# Kinetic studio kit: narrated motion-graphics videos, made in Claude Code
 
-> **This skill is retired.** Kinetic now works as a connector inside the AI you already use:
-> Claude (claude.ai and the app), ChatGPT, Claude Code and Codex. Nothing to install, no API keys,
-> and you watch your video come together in the Kinetic studio.
-> **[Connect your AI →](https://kineticvideo.app/connect)**
->
-> The `kinetic` command line tool (npm `kineticvideo`) no longer connects to Kinetic's servers.
-> The notes below are kept for reference.
-
-Kinetic turns Claude Code (or another coding agent) into a motion-graphics studio. Give it a topic
-and it researches it, proposes a structure, writes the script with you, then designs every scene as
-animated graphics timed to the narration, checks its own work and exports an MP4. You watch the
-video come together in a live studio in your browser, and leave comments on any moment.
+Kinetic turns Claude Code into a motion-graphics studio for video essays. Give it a topic and it
+researches it, proposes a structure, writes the script with you, voices it, then designs every
+section as animated Canvas graphics timed word by word to the narration, with sound effects,
+seamless joins between sections and a finished MP4 at the end.
 
 It's the workflow behind the videos on my channel: if you came from one of them, this is how
-they're made.
+they're made. It's free and open source (MIT). Nothing to sign up for: it runs on your computer,
+with your own Claude Code plan and, for the voice, your own ElevenLabs key.
+
+## What it does
+
+- **Research and script.** Finds and reads sources, proposes a structure and a length, and writes
+  a script with citations in a spoken, video-essay style. You review the script before anything is
+  voiced.
+- **Voice.** Narrates with an ElevenLabs voice (including your own cloned voice), or lines up a
+  recording you already made. Every word is timed, so the visuals land on the words.
+- **Motion design.** A section-designer subagent designs each 30–60 s section as Canvas 2D code,
+  previews its own frames, fixes what looks off and renders it. Several sections can be made at
+  once.
+- **Real material.** Screenshots of the actual articles it cites (with the quoted sentence
+  highlighted), logos, photos and product shots from the sources, and your own images.
+- **Sound.** A library of 160+ sound effects placed on the same word timing, mixed under the
+  narration (off, subtle or punchy).
+- **Seamless joins.** Each section opens from the exact last frame of the one before, and the kit
+  checks every join.
+- **Long form and shorts.** 16:9 YouTube videos of any length, or 9:16 shorts (30–90 s) with
+  burned-in captions.
 
 ## What you need
 
-- [Claude Code](https://claude.com/claude-code) (or another agent that can run commands)
-- Node.js 20 or newer
-- Optional: an [ElevenLabs](https://elevenlabs.io) API key for an AI voice. Without one, videos
-  use captions, or your own recording.
+- [Claude Code](https://claude.com/claude-code)
+- [Node.js](https://nodejs.org) 22 or newer
+- [FFmpeg](https://ffmpeg.org): `brew install ffmpeg` on a Mac, `winget install Gyan.FFmpeg` on
+  Windows, `sudo apt install ffmpeg` on Linux
+- Optional: an [ElevenLabs](https://elevenlabs.io) API key for the voice and custom sound effects.
+  Without one, videos are timed with a silent test voice, or you can use your own recording.
 
-Kinetic runs on your computer. Your agent's usage is your own plan; Kinetic itself is free.
+Chromium (for rendering frames) is downloaded automatically the first time, about 100 MB.
 
 ## Install
 
-**Claude Code plugin** (includes the scene-designer subagent):
+In Claude Code:
 
 ```
 /plugin marketplace add kineticvideo/kinetic-skill
 /plugin install kinetic@kinetic
 ```
 
-**Any agent that supports skills:**
+Then start Claude Code in the folder where you want your videos and ask for one:
+
+> Make a 6-minute video essay on why the Humane AI Pin failed.
+
+The first time, Claude runs `kinetic setup`, which checks everything above.
+
+**Or from a clone:**
 
 ```bash
-npx skills add kineticvideo/kinetic-skill
+git clone https://github.com/kineticvideo/kinetic-skill.git
+cd kinetic-skill && npm install
+claude --plugin-dir "$(pwd)"
 ```
 
-**No install:** tell your agent "Follow https://kineticvideo.app/start.md and make a video about …".
+## Your ElevenLabs key
 
-## Use it
+Put it in `~/.kinetic/.env` (or a `.env` file in the folder you make videos in):
 
-Ask your agent for a video:
+```
+ELEVENLABS_API_KEY=your-key-here
+```
 
-> Make a 60-second vertical short about why AI chips are so expensive.
+Don't paste it into the chat. Narration costs ElevenLabs credits for the length of the script;
+unchanged paragraphs are reused when you edit the script, so you only pay for what changed.
 
-It will research, show you a structure, write the script for your approval, agree the look and
-voice, and then make the video. The first time, it installs the `kinetic` command (npm package
-`kineticvideo`).
+## How a video gets made
 
-## Voices
+1. **Plan.** Claude researches, reports what it found and proposes a structure and length.
+2. **Script.** It writes `script.md`. You read it and ask for changes until you're happy.
+3. **Voice and style.** Pick a voice and a look (colours, font, vibe, sound level).
+4. **Narrate.** The script is voiced and split into sections.
+5. **Section 1.** It's designed first, so you see the look early. Watch it, give feedback.
+6. **The rest.** Sections are made a few at a time, then the joins are checked and fixed.
+7. **Export.** One MP4, ready to upload.
 
-- **No voice:** captions carry the words. Free.
-- **Your own recording:** put the file in the project; Kinetic times every word to it.
-- **AI voice:** add your ElevenLabs API key in the studio (Details → Voice) or with
-  `kinetic elevenlabs-key` in your terminal. It stays on your computer, and your ElevenLabs plan
-  pays for what you use. Never paste a key into a chat.
+Everything lives in `kinetic/projects/<id>/` in the folder you're working in: the script, sources,
+narration, each section's code and renders, and the final video. Give feedback in plain words
+("make the chart in 1:20–1:45 bigger", "use this image here") and Claude passes it to the
+section designer.
 
-## License
+## Make it yours
 
-MIT
+- **Script style.** The script rules end with style preferences in
+  [`preferences/script-style.md`](preferences/script-style.md): say what the facts mean, flow from
+  sentence to sentence, no tacked-on punchlines, organizations are "they". To use your own, write
+  a `script-style.md` in `~/.kinetic/` (all your videos) or in `kinetic/` (one folder's videos).
+  Or just ask Claude to change it.
+- **Rules.** The research, script, storyboard and motion design rules are in
+  [`engine/src/mastra/agents/`](engine/src/mastra/agents/). The workflow is in
+  [`skills/kinetic-video/SKILL.md`](skills/kinetic-video/SKILL.md) and the section designer in
+  [`agents/section-designer.md`](agents/section-designer.md).
+- **Engine.** Rendering, timing, sound mixing and joins are in [`engine/src/video/`](engine/src/video/);
+  the commands are in [`engine/scripts/studio/`](engine/scripts/studio/). Run `kinetic help` (or
+  `./bin/kinetic help` from a clone) to see them all.
+
+## What it costs
+
+The kit is free. You pay for your own Claude Code usage and, if you use it, ElevenLabs. The
+section designer runs on Opus; a 5-minute video is a lot of motion code, so expect it to use a good
+share of a Claude plan's limits.
+
+Don't want to set anything up? [Kinetic](https://kineticvideo.app) is the hosted version: the same
+pipeline with nothing to install.
+
+## How it works
+
+Each section is a plain JavaScript module with a pure `render(ctx, t, env)` function drawing on a
+Canvas 2D context. Headless Chromium (Playwright) renders the frames in parallel, FFmpeg encodes
+them and mixes the narration with the section's sound cues, and the sections are joined into one
+film. Because `render` is a pure function of time, any frame can be previewed instantly, which is
+what lets the designer check its own work.
+
+## Licence
+
+[MIT](LICENSE)

@@ -1,137 +1,117 @@
 ---
 name: kinetic-video
-description: Make a narrated motion-graphics video (a YouTube explainer or a vertical short) with Kinetic, the way the Kinetic YouTube channel does - research the topic, agree a structure, write and approve the script, confirm the style and voice, then design every scene, review it and export an MP4. Use when someone asks to make, script, design or export a video, an explainer, a short, a reel or "a video like Kinetic's".
+description: Make a narrated motion-graphics video (YouTube long form or a vertical short) with the Kinetic studio kit - research, script, voice, storyboard, section-by-section Canvas motion design with sound effects, seamless joins and export. Use when the user asks to make, script, narrate, design, revise or export a video, or mentions Kinetic.
 ---
 
-# Making a video with Kinetic
+# Making a Kinetic video in Claude Code
 
-**Kinetic has moved to a connector.** Before anything else, check whether Kinetic's MCP tools are
-available to you (a `guide` or `new_project` tool from a server named kinetic). If they are, use them
-and follow Kinetic's guide instead of this file. If they aren't, tell the person this skill is retired
-and that Kinetic now works as a connector: they add https://kineticvideo.app/api/mcp to their AI
-(steps for Claude, ChatGPT, Claude Code and Codex at https://kineticvideo.app/connect), sign in with
-Google, then ask again. In Claude Code that's
-`claude mcp add --transport http kinetic https://kineticvideo.app/api/mcp`, then `/mcp` to sign in,
-then a new session. Don't install the `kinetic` command line tool: it no longer works.
+This runs Kinetic's video pipeline on this computer. Everything happens through one command:
 
-## The old workflow (for reference only)
-
-Kinetic is a local video studio for coding agents: you write each scene as Canvas code timed to the
-narration's words, and the `kinetic` command voices, checks, shows and renders it. The person you
-work with is the **creator**. You do the research, writing and design; they approve each stage and
-watch the video come together in Kinetic's studio in their browser.
-
-The stages, each ending with the creator's go-ahead:
-
-1. Research and a proposed structure → **wait**
-2. The script → **wait**
-3. The style and the voice → **wait**
-4. The video: narration, a plan, every scene designed and reviewed, export
-5. Their comments, until they're happy
-
-Never skip a "wait": feedback on a stage is not a go-ahead. Only a clear yes is ("go", "looks good",
-"write it", "make it"). If their first message already says to go straight through ("just make it"),
-use sensible defaults and keep going, and say what you chose.
-
-## 0. Set up (once per computer)
-
-```bash
-kinetic --version || npm install -g kineticvideo
-npx playwright-core install chromium-headless-shell   # first time only, about 100 MB
+```
+kinetic <command> …     (help lists them)
 ```
 
-Kinetic needs Node.js 20 or newer. No account is needed.
+If `kinetic` isn't found, use `${CLAUDE_PLUGIN_ROOT}/bin/kinetic` instead. A project lives in
+`kinetic/projects/<id>/` under the current folder (ids: lowercase letters and digits).
 
-## 1. Start, research and propose a structure
+**First time in a session:** run `kinetic setup`. It checks Node, FFmpeg and Chromium, downloads
+Chromium once if needed, and says whether an ElevenLabs key is set. If FFmpeg is missing, show the
+user the install command it prints and wait. Never ask for the ElevenLabs key in chat: tell the user
+to put `ELEVENLABS_API_KEY=...` in `~/.kinetic/.env` themselves (or use the free fake voice).
 
-Ask only what you can't infer: the topic, and whether it's a **long video** (16:9, YouTube) or a
-**short** (9:16, 30–90 seconds). Then:
+You play Kinetic's **producer**: you research, write and direct. Each section's motion design is
+done by the **section-designer** subagent, so a long video never fills your context.
 
-```bash
-kinetic init <folder> [--vertical] --title "…"
-cd <folder>
-```
+## 1. Start
+`kinetic new <id> --title "…" [--format vertical]`. Horizontal is 16:9 long form for
+YouTube; vertical is a 30–90 s short. Ask only if the user didn't say.
 
-Read `references/script-rules.md` (in this skill) now and follow it for everything up to the
-approved script. Research with web search and by reading the sources. Record every source you'll
-cite in the project's `sources.json`:
+## 2. Research and plan
+Read the rules first: `kinetic rules script <id>`. Follow them exactly (research,
+the first reply, shaping the plan, length). Record every source in `sources.json`. Report findings
+and a proposed structure and length, then wait for the go-ahead. Feedback on the plan is not a
+go-ahead.
 
-```json
-[{ "id": "s1", "title": "…", "publisher": "…", "date": "2026-11-26", "url": "…", "notes": "key facts and exact numbers" }]
-```
+## 3. Script
+Write `script.md` following the same rules (especially "How the narration sounds" and "The
+creator's own preferences"; check the draft against them before saving). Then stop for review: the user reads `script.md`. Revise with
+Edit until they approve. Never narrate in the same turn as writing the script.
 
-Report back as the rules describe (the findings, what's uncertain, a proposed structure and length,
-the questions that matter), then **wait**. Revise the plan as often as they like.
+## 4. Voice and style
+Set in `project.json` (ask the user, offering defaults):
+- `"voice"`: `{ "id": "…", "name": "…" }` from `kinetic voices` (needs their ElevenLabs key; their
+  own cloned voices show as [yours]); or `{ "upload": "voiceover.m4a" }` for a recording in the project folder
+  (the recording wins: script.md is rewritten to what was said); or `{ "fake": true }` for a free,
+  silent test run.
+- `"style"`: `{ "colors": { "background": "#0b0b0f", "text": "#f4f4f5", "accent": "#d4ff3a", "secondary"?: "…" }, "font": "<Google Font>", "vibe": "dramatic|energetic|neutral|chill", "notes"?: "…", "sound"?: "off|subtle|punchy" }` (sound defaults to subtle).
+Lasting creative directions go in `directions.md` ("- …", or "- [sec03] …" for one section).
 
-## 2. The script
+## 5. Narrate
+`kinetic narrate <id>`. This calls ElevenLabs (paid, about the script's length in
+credits), so say so the first time. Unchanged paragraphs are reused on later runs. It plans the
+sections (a ~20 s opening, then ~30–60 s each) and prints them. A vertical short is always one
+section (sec01), made in one go.
 
-Once they say go, write `script.md` following the rules: `# Title`, `## Heading` lines (never
-spoken), one paragraph per narration beat, `[[s1]]` citations after claims (never spoken). Check the
-draft against "How the narration sounds" before saving. Tell them what you wrote in a few lines and
-**wait**. They may edit `script.md` themselves: keep their edits.
+## 6. Storyboard (long form only; a short is one section and skips it)
+`kinetic rules storyboard <id>` and follow it: write the outline for every section
+and save it with the `storyboard` command. It keeps sections made in parallel from repeating ideas
+and lets each one open where the last one ends. Keep it to yourself unless asked.
 
-## 3. Style and voice
+## 7. Sections
+Run the **kinetic:section-designer** subagent with a prompt like:
+`Project <id>, section sec01, mode create. Notes: <anything you learned from the user>.`
+(mode revise: add `Feedback: <the user's words>` and the paragraph ids if they pointed at one;
+mode transition: add `Edges: opening` or `Edges: both`; made at the same time as others: add `Parallel: yes`.)
 
-Propose both in one message, with defaults they can accept with one word:
+- **Section 1 alone first**, so the user sees the look early. Show them the render (the subagent
+  returns its path; `open <path>` plays it) with 2–4 sentences on the visual idea, and wait.
+- **Continue**: when the user says continue, start the next sections, up to 4 subagents at once,
+  each with `Parallel: yes`. Afterwards run `kinetic status <id>`: every section that
+  opened before its previous one existed shows under "Broken joins". Give each a transition pass
+  (`mode transition, Edges: opening`); they can run in parallel.
+- **Feedback** on a section → `mode revise` with the user's words. A lasting preference ("calmer
+  type", "more data viz") also goes in `directions.md`. If fixing it means changing the
+  narration's words, that's a script change: follow step 8 and wait for approval first.
+- **After a revision**, `status` shows whether the next section's opening still matches; if not,
+  give the next section a transition pass (`Edges: opening`).
+- Never start the next section without the user's go-ahead.
+- **A short** is one section: once narrated, run one section-designer (`mode create`) for sec01,
+  with no storyboard, no "section 1 first" stop and no join fixes. Show the user the result and
+  export when they're happy. (A short made before this change may still have several sections;
+  treat it as long form.)
 
-- **Look:** set `style.json` (background, text, accent and secondary colours, display and body
-  fonts, `shape.line` "clean" / "hand" / "chalk", `vibe` "neutral" / "dramatic" / "energetic" /
-  "chill", and a sentence of `direction`). `kinetic style show` renders a swatch you can look at.
-  If they have a brand, use it.
-- **Sound:** `sound` in `kinetic.json` ("subtle" by default, "punchy", or "off"), and a music bed
-  if they want one (`kinetic sfx music`: calm, upbeat, tense, news, inspiring, lo-fi, dark,
-  corporate). A bed is one cue in a layer, e.g. `layers/music.js`:
-  `export default { render() {}, sounds(env) { return [{ at: 0, sound: "music-calm", duration: env.duration, volume: 0.5 }] } }`.
-- **Voice**, one of:
-  - **Their own ElevenLabs voice** (natural AI narration; their ElevenLabs plan pays, Kinetic adds
-    nothing). They add their API key themselves: in the studio (Details → Voice → Studio voice) or
-    by running `kinetic elevenlabs-key` in their own terminal. **Never ask them to paste a key into
-    this chat.** Then `kinetic voices` lists the voices; set `"voice": "<id>"` in `kinetic.json`.
-  - **Their own recording**: they put the file in the project folder; `kinetic import-voiceover
-    <file>` makes it the narration (the recording wins: `script.md` is rewritten to what was said).
-    This also uses their ElevenLabs key, for the transcription.
-  - **No voice**: captions carry the words (they're on by default). Free, no key. They can add a
-    voice later and you'll fit the scenes to it.
+## 8. Script changes after narration
+Script review is always its own step, as in Kinetic, even once the video is under way:
+1. **Edit and stop.** Make the change in `script.md`, then tell the user what changed: quote the
+   new wording of each changed paragraph (with its time range if it's in a made section) and any
+   judgement calls. Ask if they're happy with it. Do nothing to the video in that turn: no
+   `narrate`, no render, no section designer.
+2. **Revise until approved.** More feedback on the wording means another edit and another stop.
+   Feedback isn't approval; only a clear yes ("looks good", "go ahead", "voice it") is. The user
+   may also edit `script.md` themselves: keep their edits.
+3. **Then update the video.** Run `narrate` again (only changed paragraphs are re-voiced, so tell
+   them it costs a little ElevenLabs credit), then `status`. Sections marked stale need
+   re-rendering (`render`, if their visuals still fit the new words) or a revision (if the words
+   call for new visuals).
 
-Lasting preferences ("no stock-looking icons", "real photos only") go in `directions.md`, one per
-line: every scene brief repeats them. Then **wait** for their go-ahead.
+The only exception: the user's own message already says to go ahead with the video too ("change
+that line and update the video"). Video feedback that needs new words ("the narration says X but
+the graph goes up") counts as a script change: propose the new wording first.
 
-## 4. Make the video
+## 9. Export
+When `status` says every section is rendered and the joins are clean:
+`kinetic export <id>`. The final MP4 lands in the project folder.
 
-Follow Kinetic's own workflow, which the project describes: read the project's `AGENTS.md`, then
-`kinetic guide workflow`. In short:
+## The creator's own clips and images
+The creator can drop files into the project folder and ask for them in the video. Images:
+`kinetic add-image <id> <file> --subject "…"`, then name the image in that section's notes or
+feedback. A recorded voiceover: `"voice": { "upload": "<file>" }` (step 4).
 
-1. `kinetic narrate`. The studio opens in their browser by itself: tell them it's there and that
-   they'll see scenes appear on the timeline as you design them.
-2. Write `plan.md`: one scene per narrative beat, each starting on a phrase from the script, with
-   its idea, beats and material. About 8–20 seconds a scene in a long video; 6–10 in a short (a
-   one-minute short needs about six to eight scenes, not twelve). Vary the ideas.
-3. Write the layers and the few shared helpers every scene needs (`shared/kit.js`).
-4. Design each scene in its own focused pass with the **scene-designer** subagent (this plugin's
-   `kinetic:scene-designer`, or the project's own `.claude/agents/scene-designer.md`), three or four
-   at a time. Give each just its scene name and any notes: `kinetic brief <scene>` gives it
-   everything else. If neither agent is available, a general-purpose subagent told "Follow
-   .claude/agents/scene-designer.md for scene <name>" works the same.
-5. Check the joins (`kinetic review <a-b>` across scene boundaries) and the whole film
-   (`kinetic contact-sheet 0-<end> --count 24`), fix what jumps, repeats or sits empty, then
-   `kinetic export`. The MP4 is in `exports/`.
+## Script style
+The script rules end with style preferences (`preferences/script-style.md` in the kit). If the
+creator wants a different style, write their preferences to `kinetic/script-style.md` (this
+folder's videos) or `~/.kinetic/script-style.md` (all their videos); that file replaces the default.
 
-Keep `kinetic status "…"` current: the creator sees it at the top of the studio.
-
-## 5. Their comments
-
-Tell them the video is ready, where the file is, and that they can comment on any moment in the
-studio (and draw on the frame). Then run `kinetic feedback --wait`: it returns when they comment or
-change the voice. Fix each comment in its scene (a scene designer with the comment as its notes),
-`kinetic resolve <id> "what you changed"`, export again, and listen again. "Nothing yet" means run
-it again; after an hour of quiet it tells you to stop.
-
-**Changing the words after narration is a script change:** edit `script.md`, quote the new wording
-of each changed paragraph and **wait** for approval. Only then `kinetic narrate` (only changed
-paragraphs are re-voiced), check the scenes against the new timing and export again.
-
-## Talking to the creator
-
-Keep replies short. Refer to moments by time ("0:52–1:41"), describe what they'll see and hear, and
-make reasonable creative calls yourself. Say when something costs them money (ElevenLabs voice or
-transcription) the first time you use it.
+## Talking to the user
+They're the creator of the video. Keep replies short, refer to sections by time range
+("0:52–1:41"), describe what they'll see and hear, and make reasonable creative calls yourself.

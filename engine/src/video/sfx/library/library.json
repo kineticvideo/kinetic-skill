@@ -1,0 +1,1067 @@
+[
+ {
+  "id": "whoosh-soft",
+  "category": "movement",
+  "description": "Soft airy whoosh. Gentle slides, pans and dissolves.",
+  "duration": 0.54,
+  "prompt": "Soft airy whoosh passing by, smooth and gentle, clean motion graphics transition sound, no music"
+ },
+ {
+  "id": "whoosh-fast",
+  "category": "movement",
+  "description": "Quick sharp whoosh. Whip pans, fast cuts, elements flying in.",
+  "duration": 0.28,
+  "prompt": "Very fast sharp whoosh swipe, quick whip pan transition, clean and crisp, no music"
+ },
+ {
+  "id": "whoosh-deep",
+  "category": "movement",
+  "description": "Big low cinematic whoosh. Large camera moves and dramatic scene changes.",
+  "duration": 0.75,
+  "prompt": "Deep heavy cinematic whoosh, large object rushing past, low frequency swoosh, trailer transition, no music"
+ },
+ {
+  "id": "swipe-ui",
+  "category": "movement",
+  "description": "Short paper-like swipe. Cards, panels or text sliding in.",
+  "duration": 0.28,
+  "prompt": "Short soft swipe of a card sliding across a table, subtle UI slide sound"
+ },
+ {
+  "id": "rise-short",
+  "category": "movement",
+  "description": "Short upward swoosh. Something growing or launching upward.",
+  "duration": 0.82,
+  "prompt": "Short rising swoosh sweeping upward in pitch, quick upward motion sound effect",
+  "peak": true
+ },
+ {
+  "id": "riser",
+  "category": "movement",
+  "description": "Building tension riser. Lead into a reveal; place it to END on the reveal.",
+  "duration": 1.28,
+  "prompt": "Cinematic tension riser building up over two seconds, rising noise and pitch, ending abruptly at the peak, no music",
+  "peak": true
+ },
+ {
+  "id": "riser-long",
+  "category": "movement",
+  "description": "Long tension riser. Slow build into a big moment; place it to END on the moment.",
+  "duration": 3.08,
+  "prompt": "Long slow cinematic riser building tension over four seconds, swelling noise and rising tone, ending at the peak",
+  "peak": true
+ },
+ {
+  "id": "reverse-swell",
+  "category": "movement",
+  "description": "Reversed cymbal swell. Sucks into a cut or reveal; place it to END on the cut.",
+  "duration": 1.01,
+  "prompt": "Reverse cymbal swell building into a cut, reversed reverb suck-in sound",
+  "peak": true
+ },
+ {
+  "id": "whoosh-air",
+  "category": "movement",
+  "description": "A light airy whoosh. Gentle slides and floats.",
+  "duration": 0.46
+ },
+ {
+  "id": "whoosh-metal",
+  "category": "movement",
+  "description": "A metallic whoosh. Tech transitions, sharp moves.",
+  "duration": 0.66
+ },
+ {
+  "id": "whoosh-down",
+  "category": "movement",
+  "description": "A falling whoosh. Something dropping or falling.",
+  "duration": 0.59
+ },
+ {
+  "id": "swoosh-cloth",
+  "category": "movement",
+  "description": "A fabric swoosh. A reveal, a cover pulled off.",
+  "duration": 0.41
+ },
+ {
+  "id": "tape-stop",
+  "category": "transitions",
+  "description": "A tape-stop slowdown. Everything grinding to a halt.",
+  "duration": 1.2
+ },
+ {
+  "id": "rewind",
+  "category": "transitions",
+  "description": "A tape rewinding. Going back in time, a flashback.",
+  "duration": 1.48
+ },
+ {
+  "id": "record-scratch",
+  "category": "transitions",
+  "description": "A record scratch. Wait, what? A sudden stop.",
+  "duration": 0.55
+ },
+ {
+  "id": "camera-flash",
+  "category": "transitions",
+  "description": "A camera flash charging and firing. Paparazzi, a snapshot moment.",
+  "duration": 0.8
+ },
+ {
+  "id": "film-projector",
+  "category": "transitions",
+  "description": "A film projector running, loops. History, archive footage.",
+  "duration": 3.6,
+  "loop": true
+ },
+ {
+  "id": "page-turn-book",
+  "category": "transitions",
+  "description": "A book page turning. A new chapter, history.",
+  "duration": 0.52
+ },
+ {
+  "id": "impact-soft",
+  "category": "hits",
+  "description": "Soft muted thump. Something landing or settling into place.",
+  "duration": 0.6,
+  "prompt": "Soft muted thump of an object landing on a padded surface, gentle impact"
+ },
+ {
+  "id": "impact-deep",
+  "category": "hits",
+  "description": "Deep cinematic boom. Big reveals, title hits, a shocking number.",
+  "duration": 1.17,
+  "prompt": "Deep cinematic boom impact with sub bass, trailer hit, short tail"
+ },
+ {
+  "id": "sub-drop",
+  "category": "hits",
+  "description": "Low sub-bass drop. Weighty dramatic moments, a sudden drop.",
+  "duration": 1.48,
+  "prompt": "Low sub bass drop, deep descending boom, dramatic"
+ },
+ {
+  "id": "thud",
+  "category": "hits",
+  "description": "Short wooden thud. A block, box or bar landing.",
+  "duration": 0.48,
+  "prompt": "Short dry wooden thud, block placed down firmly on a table"
+ },
+ {
+  "id": "stamp",
+  "category": "hits",
+  "description": "Rubber stamp slam. Labels, verdicts, 'approved'/'rejected' marks.",
+  "duration": 0.21,
+  "prompt": "Rubber stamp slamming onto paper, firm single stamp"
+ },
+ {
+  "id": "metal-hit",
+  "category": "hits",
+  "description": "A hard metal hit. Industry, force, something heavy.",
+  "duration": 0.69
+ },
+ {
+  "id": "wood-knock",
+  "category": "hits",
+  "description": "Knocking on wood. Knocking on a door, attention.",
+  "duration": 0.3
+ },
+ {
+  "id": "glass-break",
+  "category": "hits",
+  "description": "Glass shattering. Breaking a barrier, a crash.",
+  "duration": 1.0
+ },
+ {
+  "id": "explosion-distant",
+  "category": "hits",
+  "description": "A distant explosion. Disruption, a blow-up, a crash.",
+  "duration": 2.07
+ },
+ {
+  "id": "slam",
+  "category": "hits",
+  "description": "Something slammed down hard. Shutting down, a hard stop.",
+  "duration": 0.44
+ },
+ {
+  "id": "punch",
+  "category": "hits",
+  "description": "A punchy hit. A blow, a strike, competition.",
+  "duration": 0.31
+ },
+ {
+  "id": "body-fall",
+  "category": "hits",
+  "description": "Something heavy dropping. A collapse, falling flat.",
+  "duration": 0.65
+ },
+ {
+  "id": "brick-drop",
+  "category": "hits",
+  "description": "A brick dropping into place. Building, foundations.",
+  "duration": 0.32
+ },
+ {
+  "id": "pop",
+  "category": "ui",
+  "description": "Clean bright pop. Icons, dots or shapes appearing.",
+  "duration": 0.16,
+  "prompt": "Single clean bright pop sound, bubbly UI element appearing"
+ },
+ {
+  "id": "pop-soft",
+  "category": "ui",
+  "description": "Very soft pop. Many small elements appearing; quieter than pop.",
+  "duration": 0.27,
+  "prompt": "Very soft subtle pop, gentle muted bubble, quiet UI appear sound"
+ },
+ {
+  "id": "click",
+  "category": "ui",
+  "description": "Crisp UI click. Buttons, toggles, a cursor clicking.",
+  "duration": 0.39,
+  "prompt": "Single crisp computer mouse click, clean UI button click"
+ },
+ {
+  "id": "tick",
+  "category": "ui",
+  "description": "Single light tick. Steps, counters, items being checked off.",
+  "duration": 0.13,
+  "prompt": "Single light mechanical tick, small precise click of a clock"
+ },
+ {
+  "id": "notification",
+  "category": "ui",
+  "description": "Phone notification ping. Messages, alerts, social posts appearing.",
+  "duration": 0.4,
+  "prompt": "Modern smartphone notification ping, short pleasant alert tone"
+ },
+ {
+  "id": "success",
+  "category": "ui",
+  "description": "Bright two-note success chime. Something working, a goal reached.",
+  "duration": 0.53,
+  "prompt": "Bright cheerful two-note success chime, positive UI confirmation"
+ },
+ {
+  "id": "ding",
+  "category": "ui",
+  "description": "Single clear bell ding. A key fact landing, an idea.",
+  "duration": 0.83,
+  "prompt": "Single clear bell ding, bright and clean"
+ },
+ {
+  "id": "chime-soft",
+  "category": "ui",
+  "description": "Soft warm chime. Calm emphasis, chill feel.",
+  "duration": 0.87,
+  "prompt": "Soft warm glassy chime, gentle and calm"
+ },
+ {
+  "id": "notification-ping",
+  "category": "ui",
+  "description": "A bright app notification ping. A new message, an alert.",
+  "duration": 0.57
+ },
+ {
+  "id": "message-sent",
+  "category": "ui",
+  "description": "A message-sent swoosh. Sending, posting, publishing.",
+  "duration": 0.32
+ },
+ {
+  "id": "button-tap",
+  "category": "ui",
+  "description": "A soft touchscreen tap. Tapping an app button.",
+  "duration": 0.39
+ },
+ {
+  "id": "counter-roll",
+  "category": "data",
+  "description": "Rapid ticking, loops. A number counting up or rolling: give it the count's duration.",
+  "duration": 1.48,
+  "loop": true,
+  "prompt": "Rapid mechanical counter ticking, numbers rolling quickly on a slot counter, steady fast ticks"
+ },
+ {
+  "id": "data-blips",
+  "category": "data",
+  "description": "Digital computing blips, loops. Data, AI, chips and processing visuals: give it the visual's duration.",
+  "duration": 1.2,
+  "loop": true,
+  "prompt": "Short sequence of soft digital data blips and computer processing beeps, futuristic interface"
+ },
+ {
+  "id": "typing",
+  "category": "tech",
+  "description": "Keyboard typing, loops. Text being typed, coding, a search: give it exactly the typing's duration.",
+  "duration": 1.47102,
+  "loop": true,
+  "prompt": "Fast typing on a mechanical keyboard, short burst of keystrokes"
+ },
+ {
+  "id": "server-hum",
+  "category": "tech",
+  "description": "Server room hum, loops. Data centres, AI compute, machines running.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "key-press",
+  "category": "tech",
+  "description": "A single keyboard key press. One letter, a command, an Enter.",
+  "duration": 0.38
+ },
+ {
+  "id": "mouse-click",
+  "category": "tech",
+  "description": "A computer mouse click. Clicking a button or link.",
+  "duration": 0.2
+ },
+ {
+  "id": "phone-vibrate",
+  "category": "tech",
+  "description": "A phone buzzing on a table. A message or call arriving.",
+  "duration": 1.05
+ },
+ {
+  "id": "toggle-switch",
+  "category": "tech",
+  "description": "A switch flicking on. Turning something on or off.",
+  "duration": 0.12
+ },
+ {
+  "id": "scanner-beep",
+  "category": "tech",
+  "description": "A barcode scanner beep. Checkout, scanning, verification.",
+  "duration": 0.39
+ },
+ {
+  "id": "printer",
+  "category": "tech",
+  "description": "A printer printing a page. Documents, reports, output.",
+  "duration": 2.48
+ },
+ {
+  "id": "camera-focus",
+  "category": "tech",
+  "description": "A camera autofocus beep-beep. Focusing on a detail, zooming in.",
+  "duration": 0.42
+ },
+ {
+  "id": "hard-drive",
+  "category": "tech",
+  "description": "A hard drive whirring and clicking. Storage, saving, old computers.",
+  "duration": 1.48
+ },
+ {
+  "id": "fan-whir",
+  "category": "tech",
+  "description": "A computer fan spinning, loops. Hardware working hard, heat.",
+  "duration": 3.6,
+  "loop": true
+ },
+ {
+  "id": "electric-spark",
+  "category": "tech",
+  "description": "An electric spark. Power, electricity, a short circuit.",
+  "duration": 0.76
+ },
+ {
+  "id": "power-hum",
+  "category": "tech",
+  "description": "An electrical hum, loops. Power lines, energy demand.",
+  "duration": 3.6,
+  "loop": true
+ },
+ {
+  "id": "old-modem",
+  "category": "tech",
+  "description": "A dial-up modem connecting. The early internet, nostalgia.",
+  "duration": 2.69
+ },
+ {
+  "id": "typewriter",
+  "category": "tech",
+  "description": "A typewriter typing, loops. Writing, journalism, history.",
+  "duration": 2.6,
+  "loop": true
+ },
+ {
+  "id": "typewriter-ding",
+  "category": "tech",
+  "description": "A typewriter carriage return with bell. The end of a line, done.",
+  "duration": 0.58
+ },
+ {
+  "id": "cash",
+  "category": "business",
+  "description": "Cash register cha-ching. Money, revenue, a price.",
+  "duration": 0.68,
+  "prompt": "Cash register cha-ching, coins and bell"
+ },
+ {
+  "id": "coins",
+  "category": "business",
+  "description": "Coins dropping. Small amounts of money, costs adding up.",
+  "duration": 0.73,
+  "prompt": "Handful of coins dropping onto a table"
+ },
+ {
+  "id": "coin-drop",
+  "category": "business",
+  "description": "A single coin dropping and spinning. A small amount, a cost.",
+  "duration": 0.73
+ },
+ {
+  "id": "money-count",
+  "category": "business",
+  "description": "Banknotes being counted. Cash, paying, revenue.",
+  "duration": 1.48
+ },
+ {
+  "id": "paper-shuffle",
+  "category": "business",
+  "description": "Papers being shuffled. Documents, research, paperwork.",
+  "duration": 0.79
+ },
+ {
+  "id": "signature",
+  "category": "business",
+  "description": "A quick pen signature. Signing a deal or a contract.",
+  "duration": 1.17
+ },
+ {
+  "id": "gavel",
+  "category": "business",
+  "description": "A judge's gavel strike. A ruling, a verdict, a decision.",
+  "duration": 0.39
+ },
+ {
+  "id": "register-drawer",
+  "category": "business",
+  "description": "A cash register drawer opening. A sale, money coming in.",
+  "duration": 0.58
+ },
+ {
+  "id": "stamp-heavy",
+  "category": "business",
+  "description": "A heavy rubber stamp. Approved, rejected, official.",
+  "duration": 0.24
+ },
+ {
+  "id": "slot-machine",
+  "category": "business",
+  "description": "A slot machine paying out. Gambling, jackpots, big bets.",
+  "duration": 2.48
+ },
+ {
+  "id": "stock-bell",
+  "category": "business",
+  "description": "A stock exchange opening bell. Markets, an IPO, trading.",
+  "duration": 1.53
+ },
+ {
+  "id": "trading-floor",
+  "category": "business",
+  "description": "A busy trading floor, loops. Markets, frenzy, the stock market.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "camera-shutter",
+  "category": "objects",
+  "description": "Camera shutter. A photo or screenshot appearing.",
+  "duration": 0.24,
+  "prompt": "Single DSLR camera shutter click"
+ },
+ {
+  "id": "paper",
+  "category": "objects",
+  "description": "Paper rustle and slide. Articles, documents, pages appearing.",
+  "duration": 0.65,
+  "prompt": "Sheet of paper sliding and rustling on a desk"
+ },
+ {
+  "id": "page-flip",
+  "category": "objects",
+  "description": "Page turn. Moving to the next document or chapter.",
+  "duration": 0.52,
+  "prompt": "Single book page turning, crisp paper flip"
+ },
+ {
+  "id": "door-open",
+  "category": "objects",
+  "description": "A door opening. Entering, a new opportunity.",
+  "duration": 1.35
+ },
+ {
+  "id": "door-close",
+  "category": "objects",
+  "description": "A door closing firmly. Shutting out, an ending.",
+  "duration": 0.7
+ },
+ {
+  "id": "glass-clink",
+  "category": "objects",
+  "description": "Two glasses clinking. Celebration, a toast, a deal done.",
+  "duration": 0.58
+ },
+ {
+  "id": "lock-click",
+  "category": "objects",
+  "description": "A lock clicking shut. Security, locked in, closed off.",
+  "duration": 0.2
+ },
+ {
+  "id": "unlock",
+  "category": "objects",
+  "description": "A key unlocking a lock. Unlocking, access, a breakthrough.",
+  "duration": 0.62
+ },
+ {
+  "id": "zipper",
+  "category": "objects",
+  "description": "A zipper being pulled. Packing up, closing, wrapping up.",
+  "duration": 0.58
+ },
+ {
+  "id": "alarm-clock",
+  "category": "objects",
+  "description": "An alarm clock ringing. A wake-up call, urgency, deadlines.",
+  "duration": 1.66
+ },
+ {
+  "id": "clock-ticking",
+  "category": "objects",
+  "description": "A clock ticking, loops. Time passing, waiting, a countdown.",
+  "duration": 3.6,
+  "loop": true
+ },
+ {
+  "id": "bell-ring",
+  "category": "objects",
+  "description": "A clear bell ring. An announcement, the start of something.",
+  "duration": 0.65
+ },
+ {
+  "id": "chain-rattle",
+  "category": "objects",
+  "description": "A metal chain rattling. Constraints, being tied down, supply chains.",
+  "duration": 1.2
+ },
+ {
+  "id": "lighter-flick",
+  "category": "objects",
+  "description": "A lighter flicking alight. Sparking an idea, ignition.",
+  "duration": 0.32
+ },
+ {
+  "id": "match-strike",
+  "category": "objects",
+  "description": "A match striking and flaring. A spark, a beginning.",
+  "duration": 0.74
+ },
+ {
+  "id": "balloon-pop",
+  "category": "objects",
+  "description": "A balloon popping. A bubble bursting.",
+  "duration": 0.3
+ },
+ {
+  "id": "water-drop",
+  "category": "objects",
+  "description": "A single water drop. A small thing, a drop in the ocean.",
+  "duration": 0.32
+ },
+ {
+  "id": "pouring-water",
+  "category": "objects",
+  "description": "Water pouring into a glass. Filling up, capacity.",
+  "duration": 1.82
+ },
+ {
+  "id": "ice-cubes",
+  "category": "objects",
+  "description": "Ice cubes in a glass. Cool, refreshing, a freeze.",
+  "duration": 0.71
+ },
+ {
+  "id": "fire-crackle",
+  "category": "objects",
+  "description": "A crackling fire, loops. Burning money, heat, energy.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "applause",
+  "category": "people",
+  "description": "A crowd applauding. Success, recognition, a launch.",
+  "duration": 2.98
+ },
+ {
+  "id": "crowd-cheer",
+  "category": "people",
+  "description": "A crowd cheering. A big win, a record, excitement.",
+  "duration": 3.0
+ },
+ {
+  "id": "crowd-murmur",
+  "category": "people",
+  "description": "A crowd murmuring, loops. Public opinion, buzz, a busy room.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "crowd-gasp",
+  "category": "people",
+  "description": "A crowd gasping. A shocking reveal, surprise.",
+  "duration": 1.17
+ },
+ {
+  "id": "crowd-laugh",
+  "category": "people",
+  "description": "A small audience laughing. A joke, something absurd.",
+  "duration": 1.82
+ },
+ {
+  "id": "heartbeat",
+  "category": "people",
+  "description": "A heartbeat, loops. Tension, life, a pulse.",
+  "duration": 2.6,
+  "loop": true
+ },
+ {
+  "id": "footsteps",
+  "category": "people",
+  "description": "Footsteps walking, loops. Progress, a journey, walking in.",
+  "duration": 2.6,
+  "loop": true
+ },
+ {
+  "id": "breath-sigh",
+  "category": "people",
+  "description": "A tired sigh. Frustration, relief, exhaustion.",
+  "duration": 1.1
+ },
+ {
+  "id": "city-traffic",
+  "category": "places",
+  "description": "City traffic, loops. Cities, commuting, the economy.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "office-ambience",
+  "category": "places",
+  "description": "An open office, loops. Work, companies, teams.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "rain",
+  "category": "places",
+  "description": "Steady rain, loops. Gloom, calm, a downturn.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "wind",
+  "category": "places",
+  "description": "Wind blowing, loops. Emptiness, change, open space.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "cafe",
+  "category": "places",
+  "description": "A busy caf\u00e9, loops. Startups, meetings, everyday life.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "forest",
+  "category": "places",
+  "description": "A forest with birds, loops. Nature, growth, the environment.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "factory",
+  "category": "places",
+  "description": "A factory floor, loops. Manufacturing, chips, production.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "ocean-waves",
+  "category": "places",
+  "description": "Ocean waves, loops. Scale, calm, global trade.",
+  "duration": 4.6,
+  "loop": true
+ },
+ {
+  "id": "thunder",
+  "category": "places",
+  "description": "A thunder clap. A shock, a storm coming.",
+  "duration": 2.6
+ },
+ {
+  "id": "car-pass",
+  "category": "places",
+  "description": "A car driving past. Speed, transport, moving fast.",
+  "duration": 2.14
+ },
+ {
+  "id": "plane-flyover",
+  "category": "places",
+  "description": "A plane flying over. Travel, global reach, scale.",
+  "duration": 2.95
+ },
+ {
+  "id": "train-pass",
+  "category": "places",
+  "description": "A train passing. Momentum, infrastructure, unstoppable.",
+  "duration": 3.0
+ },
+ {
+  "id": "rocket-launch",
+  "category": "places",
+  "description": "A rocket launching. Taking off, explosive growth.",
+  "duration": 2.36
+ },
+ {
+  "id": "siren",
+  "category": "places",
+  "description": "A distant siren. Emergency, crisis, alarm.",
+  "duration": 3.0
+ },
+ {
+  "id": "construction",
+  "category": "places",
+  "description": "A construction site, loops. Building, development, data centres going up.",
+  "duration": 3.6,
+  "loop": true
+ },
+ {
+  "id": "shimmer",
+  "category": "stings",
+  "description": "Magical sparkle shimmer. Something new, premium or highlighted.",
+  "duration": 0.98,
+  "prompt": "Light magical sparkle shimmer, glittering twinkle"
+ },
+ {
+  "id": "sting-reveal",
+  "category": "stings",
+  "description": "A reveal sting. Ta-da, the big reveal.",
+  "duration": 1.32
+ },
+ {
+  "id": "sting-suspense",
+  "category": "stings",
+  "description": "A suspense sting. Something ominous, a twist.",
+  "duration": 1.13
+ },
+ {
+  "id": "sting-success",
+  "category": "stings",
+  "description": "A success jingle. Achievement, a win, done.",
+  "duration": 1.41
+ },
+ {
+  "id": "sting-fail",
+  "category": "stings",
+  "description": "A 'wrong answer' sting. Failure, a flop, a mistake.",
+  "duration": 1.64
+ },
+ {
+  "id": "sting-news",
+  "category": "stings",
+  "description": "A breaking-news sting. Headlines, urgent news.",
+  "duration": 1.92
+ },
+ {
+  "id": "sting-mystery",
+  "category": "stings",
+  "description": "A mystery sting. A question, the unknown.",
+  "duration": 1.64
+ },
+ {
+  "id": "drumroll",
+  "category": "stings",
+  "description": "A drumroll ending in a cymbal. Building to an announcement.",
+  "duration": 3.0,
+  "peak": true
+ },
+ {
+  "id": "cymbal-crash",
+  "category": "stings",
+  "description": "A cymbal crash. A big moment, an accent.",
+  "duration": 1.27
+ },
+ {
+  "id": "boing",
+  "category": "stings",
+  "description": "A cartoon boing. Bouncing, something silly.",
+  "duration": 0.52
+ },
+ {
+  "id": "magic-sparkle",
+  "category": "stings",
+  "description": "A magic sparkle. Something appearing as if by magic.",
+  "duration": 1.17
+ },
+ {
+  "id": "power-up",
+  "category": "electronic",
+  "description": "A rising electronic power-up. Turning on, energy building, a system booting.",
+  "duration": 1.4,
+  "peak": true
+ },
+ {
+  "id": "power-down",
+  "category": "electronic",
+  "description": "A falling electronic power-down. Shutting off, losing power, a failure.",
+  "duration": 1.4
+ },
+ {
+  "id": "laser",
+  "category": "electronic",
+  "description": "A sci-fi laser shot. Precision, lasers, zapping something.",
+  "duration": 0.5
+ },
+ {
+  "id": "scan-sweep",
+  "category": "electronic",
+  "description": "A scanning sweep. A beam scanning a document, an object or a face.",
+  "duration": 1.52
+ },
+ {
+  "id": "hologram",
+  "category": "electronic",
+  "description": "A shimmering hologram appearing. Something digital materialising.",
+  "duration": 1.5
+ },
+ {
+  "id": "teleport",
+  "category": "electronic",
+  "description": "A teleport whoosh-shimmer. Jumping somewhere instantly, transformation.",
+  "duration": 1.2
+ },
+ {
+  "id": "robot-beeps",
+  "category": "electronic",
+  "description": "A robot chattering in beeps. Robots, AI talking, machines.",
+  "duration": 1.06
+ },
+ {
+  "id": "data-stream",
+  "category": "electronic",
+  "description": "A stream of digital data, loops. Data flowing, downloading, processing.",
+  "duration": 4.0,
+  "loop": true
+ },
+ {
+  "id": "computer-processing",
+  "category": "electronic",
+  "description": "A computer thinking, loops. AI working, calculating, loading.",
+  "duration": 4.0,
+  "loop": true
+ },
+ {
+  "id": "blip-up",
+  "category": "electronic",
+  "description": "A rising synth blip. Something appearing, a positive tick.",
+  "duration": 0.3
+ },
+ {
+  "id": "blip-down",
+  "category": "electronic",
+  "description": "A falling synth blip. Something disappearing, a negative tick.",
+  "duration": 0.3
+ },
+ {
+  "id": "beep-short",
+  "category": "electronic",
+  "description": "A short clean beep. A marker, a counter step, a highlight.",
+  "duration": 0.2
+ },
+ {
+  "id": "beep-double",
+  "category": "electronic",
+  "description": "A double beep. Confirmation, a device responding.",
+  "duration": 0.29
+ },
+ {
+  "id": "beep-confirm",
+  "category": "electronic",
+  "description": "A friendly two-tone confirmation. Correct, approved, verified.",
+  "duration": 0.45
+ },
+ {
+  "id": "beep-error",
+  "category": "electronic",
+  "description": "A low two-tone error buzz. Wrong, rejected, failed.",
+  "duration": 0.55
+ },
+ {
+  "id": "countdown-beeps",
+  "category": "electronic",
+  "description": "Three countdown beeps and a long final one. A countdown, a launch.",
+  "duration": 3.4
+ },
+ {
+  "id": "sonar-ping",
+  "category": "electronic",
+  "description": "A sonar ping with echo. Searching, detection, depth.",
+  "duration": 2.21
+ },
+ {
+  "id": "radar-sweep",
+  "category": "electronic",
+  "description": "A radar sweep with a ping each turn, loops. Monitoring, tracking, surveillance.",
+  "duration": 4.0,
+  "loop": true
+ },
+ {
+  "id": "sub-hit",
+  "category": "electronic",
+  "description": "A deep sub-bass hit. Weight, a heavy number, a big statement.",
+  "duration": 1.43
+ },
+ {
+  "id": "braam",
+  "category": "electronic",
+  "description": "A cinematic 'braam' horn blast. Epic, serious, a dramatic reveal.",
+  "duration": 3.0
+ },
+ {
+  "id": "tension-drone",
+  "category": "electronic",
+  "description": "A low tense drone, loops. Uncertainty, danger, something looming.",
+  "duration": 6.0,
+  "loop": true
+ },
+ {
+  "id": "digital-transition",
+  "category": "electronic",
+  "description": "A quick digital swish. Switching screens, tech transitions.",
+  "duration": 0.72
+ },
+ {
+  "id": "whoosh-synth",
+  "category": "electronic",
+  "description": "A smooth synthetic whoosh. Clean motion-graphics moves.",
+  "duration": 0.88
+ },
+ {
+  "id": "rise-synth",
+  "category": "electronic",
+  "description": "A rising synth sweep. Build-up into a reveal; place it to END on the moment.",
+  "duration": 2.0,
+  "peak": true
+ },
+ {
+  "id": "sparkle-up",
+  "category": "electronic",
+  "description": "A rising sparkle of bright notes. Something good appearing, magic, a highlight.",
+  "duration": 0.98
+ },
+ {
+  "id": "chime-bright",
+  "category": "electronic",
+  "description": "A bright bell chime. An idea, a new chapter, clarity.",
+  "duration": 1.92
+ },
+ {
+  "id": "marimba-pop",
+  "category": "electronic",
+  "description": "A wooden marimba note. Friendly pops, items landing in a list.",
+  "duration": 0.52
+ },
+ {
+  "id": "pluck-pop",
+  "category": "electronic",
+  "description": "A short synth pluck. Bouncy UI moments, playful pops.",
+  "duration": 0.47
+ },
+ {
+  "id": "level-up",
+  "category": "electronic",
+  "description": "A quick ascending arpeggio. Levelling up, progress, an upgrade.",
+  "duration": 0.78
+ },
+ {
+  "id": "heartbeat-synth",
+  "category": "electronic",
+  "description": "A deep synthetic heartbeat pulse, loops. Tension, urgency, something alive.",
+  "duration": 2.0,
+  "loop": true
+ },
+ {
+  "id": "music-calm",
+  "category": "music",
+  "description": "Calm explainer music bed, loops (about 19 s). Gentle keys and pad; most explainers.",
+  "duration": 19.2,
+  "loop": true,
+  "lufs": -24.4
+ },
+ {
+  "id": "music-upbeat",
+  "category": "music",
+  "description": "Upbeat, positive music bed, loops (about 15 s). Four-on-the-floor and bright plucks; good news, launches.",
+  "duration": 15.48387,
+  "loop": true,
+  "lufs": -24.5
+ },
+ {
+  "id": "music-tense",
+  "category": "music",
+  "description": "Tense, suspenseful music bed, loops (about 19 s). Pulsing low synth and ticking; risk, problems, investigations.",
+  "duration": 19.2,
+  "loop": true,
+  "lufs": -24.6
+ },
+ {
+  "id": "music-news",
+  "category": "music",
+  "description": "Driving news-style music bed, loops (about 16 s). Urgent pulses and toms; headlines, breaking stories.",
+  "duration": 16.0,
+  "loop": true,
+  "lufs": -24.4
+ },
+ {
+  "id": "music-inspiring",
+  "category": "music",
+  "description": "Inspiring, building music bed, loops (about 21 s). Warm pads and a rising arpeggio; vision, the future, big ideas.",
+  "duration": 20.86958,
+  "loop": true,
+  "lufs": -24.4
+ },
+ {
+  "id": "music-lofi",
+  "category": "music",
+  "description": "Relaxed lo-fi music bed, loops (about 22 s). Soft beat and mellow keys; casual, reflective, everyday topics.",
+  "duration": 22.32558,
+  "loop": true,
+  "lufs": -24.4
+ },
+ {
+  "id": "music-dark",
+  "category": "music",
+  "description": "Dark, ominous music bed, loops (about 21 s). Deep drones and slow hits; crises, collapses, warnings.",
+  "duration": 20.57144,
+  "loop": true,
+  "lufs": -24.5
+ },
+ {
+  "id": "music-corporate",
+  "category": "music",
+  "description": "Light corporate music bed, loops (about 16 s). Clean, optimistic and steady; business, products, how-tos.",
+  "duration": 16.27119,
+  "loop": true,
+  "lufs": -24.5
+ }
+]

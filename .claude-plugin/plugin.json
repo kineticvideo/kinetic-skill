@@ -1,9 +1,22 @@
 {
   "name": "kinetic",
-  "description": "Make narrated motion-graphics videos (YouTube explainers and shorts) with your own coding agent: research, script, style, scene-by-scene design, review and export, with a live studio in your browser.",
-  "version": "1.0.0",
-  "author": { "name": "Kinetic" },
-  "homepage": "https://kineticvideo.app",
+  "description": "Make narrated motion-graphics videos (YouTube video essays and shorts) in Claude Code: research, script, voice, Canvas motion design with sound effects, seamless joins and export. Free and open source; bring your own ElevenLabs key for narration.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Kinetic"
+  },
+  "homepage": "https://github.com/kineticvideo/kinetic-skill",
   "license": "MIT",
-  "keywords": ["video", "motion graphics", "youtube", "shorts", "explainer", "animation", "narration"]
+  "keywords": [
+    "video",
+    "motion graphics",
+    "youtube",
+    "video essay",
+    "shorts",
+    "explainer",
+    "animation",
+    "narration",
+    "canvas"
+  ],
+  "repository": "https://github.com/kineticvideo/kinetic-skill"
 }

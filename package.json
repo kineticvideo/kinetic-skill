@@ -1,0 +1,25 @@
+{
+  "name": "kinetic-studio-kit",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Make narrated motion-graphics videos with Claude Code: research, script, voice, Canvas motion design, sound and export.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "kinetic": "bin/kinetic" },
+  "scripts": {
+    "kinetic": "bin/kinetic",
+    "setup": "bin/kinetic setup",
+    "typecheck": "tsc -p engine/tsconfig.json"
+  },
+  "dependencies": {
+    "nanoid": "6.0.2",
+    "playwright-core": "1.64.0",
+    "sharp": "0.35.5",
+    "tsx": "4.23.15"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3"
+  }
+}
