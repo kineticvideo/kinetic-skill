@@ -43,7 +43,7 @@ Set in `project.json` (ask the user, offering defaults):
   own cloned voices show as [yours]); or `{ "upload": "voiceover.m4a" }` for a recording in the project folder
   (the recording wins: script.md is rewritten to what was said); or `{ "fake": true }` for a free,
   silent test run.
-- `"style"`: `{ "colors": { "background": "#0b0b0f", "text": "#f4f4f5", "accent": "#d4ff3a", "secondary"?: "…" }, "font": "<Google Font>", "vibe": "dramatic|energetic|neutral|chill", "notes"?: "…", "sound"?: "off|subtle|punchy" }` (sound defaults to subtle).
+- `"style"`: `{ "colors": { "background": "#0b0b0f", "text": "#f4f4f5", "accent": "#d4ff3a", "secondary"?: "…" }, "font": "<Google Font>", "vibe": "dramatic|energetic|neutral|chill", "notes"?: "…", "sound"?: "off|subtle|punchy", "music"?: "music-calm|music-corporate|music-dark|music-inspiring|music-lofi|music-news|music-tense|music-upbeat" }` (sound defaults to subtle; music is a bed under the whole video, none when left out).
 Lasting creative directions go in `directions.md` ("- …", or "- [sec03] …" for one section).
 
 ## 5. Narrate

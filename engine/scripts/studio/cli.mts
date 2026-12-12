@@ -13,7 +13,7 @@ import { firstFrame, frameDifference, lastFrame, SEAM_TOLERANCE } from "@/video/
 import { ensureVideoDirs } from "@/video/paths";
 import { formatTime } from "@/video/plan";
 import { concatFiles, previewWithConfig, renderWithConfig } from "@/video/render";
-import { availableLibrary, createProjectSound, listProjectSounds, soundLevel, type SoundCue } from "@/video/sfx";
+import { availableLibrary, createProjectSound, listProjectSounds, musicFor, soundLevel, type SoundCue } from "@/video/sfx";
 import { buildBrief, handoffFor, sectionConfig, sectionTimeline } from "./brief.mjs";
 import { burnCaptions } from "./captions.mjs";
 import { collectedImage, collectImages, imagesReport } from "./images.mjs";
@@ -378,7 +378,7 @@ async function render(id: string, sectionId: string) {
   const revision = section.revision + 1;
   const started = Date.now();
   let lastPct = -1;
-  const res = await renderWithConfig(id, { id: sectionId, revision, start: section.start }, sectionConfig(id, section), { wavPath: narration.wavPath, level: soundLevel(project.style) }, (done, total) => {
+  const res = await renderWithConfig(id, { id: sectionId, revision, start: section.start }, sectionConfig(id, section), { wavPath: narration.wavPath, level: soundLevel(project.style), music: musicFor(project.style) }, (done, total) => {
     const pct = Math.floor((done / total) * 10) * 10;
     if (pct !== lastPct) console.log(`Rendering ${sectionId}: ${pct}%`);
     lastPct = pct;
@@ -433,7 +433,7 @@ async function exportVideo(id: string) {
     if (!existsSync(f)) return [];
     return (JSON.parse(readFileSync(f, "utf8")) as SoundCue[]).map((c) => ({ ...c, at: s.start + c.at }));
   });
-  const out = await concatFiles(id, files, cues, { wavPath: narration.wavPath, level: soundLevel(project.style) });
+  const out = await concatFiles(id, files, cues, { wavPath: narration.wavPath, level: soundLevel(project.style), music: musicFor(project.style) });
   const slug = (getScript(id)?.title || project.title).replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-") || id;
   const final = fileIn(id, `${slug}.mp4`);
   if (project.captions) {

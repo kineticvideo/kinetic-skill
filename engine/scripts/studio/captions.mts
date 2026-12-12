@@ -24,7 +24,8 @@ function groups(narration: Narration): Word[][] {
     let cur: Word[] = [];
     for (const w of seg.words) {
       const text = w.text.replace(/[.,;:]+$/, "");
-      if (!text) continue;
+      // A citation typed with a bracket missing ("[[s1]") isn't stripped before voicing; it's silent, so never caption it.
+      if (!text || /^\[+s\d+\]*$/.test(text)) continue;
       const word = { text, start: seg.start + w.start, end: Math.min(seg.end, seg.start + w.end) };
       const chars = cur.reduce((n, x) => n + x.text.length + 1, 0) + text.length;
       if (cur.length && (cur.length >= MAX_WORDS || chars > MAX_CHARS)) (out.push(cur), (cur = []));
