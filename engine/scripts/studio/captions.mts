@@ -47,22 +47,13 @@ export async function burnCaptions(project: StudioProject, narration: Narration,
   // and low enough to stay under the content (designs keep key content above y≈1420).
   const top = vertical ? height - 320 - boxH + Math.round(boxH * 0.15) : Math.round(height * 0.84 - boxH / 2);
   const font = project.style?.font ?? "Inter";
-  // The caption card follows the video's background: a light card with dark words on light videos,
-  // a dark card with light words on dark ones. The word being spoken sits on an accent-coloured chip.
-  const lum = (hex: string) => {
-    const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
-    if (!m) return 0.5;
-    const [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  const light = lum(project.style?.colors.background ?? "#000000") > 0.4;
+  // A solid near-black card with white words, whatever the video looks like; the word being spoken
+  // sits on an accent-coloured chip, still in white.
   const accent = project.style?.colors.accent ?? "#26D4C8";
-  const text = project.style?.colors.text;
-  const ink = text && (light ? lum(text) < 0.2 : lum(text) > 0.5) ? text : light ? "#1b1b18" : "#ffffff";
-  const card = light ? "rgba(255,255,255,0.96)" : "rgba(12,12,16,0.82)";
-  // Dark or white words on the chip, whichever contrasts more (WCAG ratio). Mid-bright accents like
-  // Amazon orange read far better with dark words, which a plain luminance cut-off got wrong.
-  const onAccent = (lum(accent) + 0.05) / 0.05 >= 1.05 / (lum(accent) + 0.05) ? "#111111" : "#ffffff";
+  const ink = "#ffffff";
+  const card = "#1b1b1d";
+  const onAccent = "#ffffff";
+  const light = false;
 
   // One frame per spoken word, plus blanks for the silences.
   const frames: Array<{ words: string[]; on: number; start: number; end: number }> = [];
@@ -114,10 +105,10 @@ export async function burnCaptions(project: StudioProject, narration: Narration,
           ctx.restore();
           words.forEach((w, k) => {
             if (k === on) {
-              const cx = fontSize * 0.16, cy = fontSize * 0.14;
+              const cx = fontSize * 0.2, cy = fontSize * 0.14;
               ctx.fillStyle = accent;
               ctx.beginPath();
-              ctx.roundRect(x - cx, y - fontSize / 2 - cy, widths[k] + cx * 2, fontSize + cy * 2, fontSize * 0.22);
+              ctx.roundRect(x - cx, y - fontSize / 2 - cy, widths[k] + cx * 2, fontSize + cy * 2, fontSize * 0.2);
               ctx.fill();
             }
             ctx.fillStyle = k === on ? onAccent : ink;
