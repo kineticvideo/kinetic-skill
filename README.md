@@ -36,6 +36,8 @@ with your own Claude Code plan and, for the voice, your own ElevenLabs key.
   Windows, `sudo apt install ffmpeg` on Linux
 - Optional: an [ElevenLabs](https://elevenlabs.io) API key for the voice and custom sound effects.
   Without one, videos are timed with a silent test voice, or you can use your own recording.
+  Need an account? [Sign up here](https://try.elevenlabs.io/chdrhw58gq5h) (affiliate link: it costs you nothing extra and helps
+  support this kit).
 
 Chromium (for rendering frames) is downloaded automatically the first time, about 100 MB.
 
@@ -69,6 +71,9 @@ Put it in `~/.kinetic/.env` (or a `.env` file in the folder you make videos in):
 ```
 ELEVENLABS_API_KEY=your-key-here
 ```
+
+No account yet? [Sign up here](https://try.elevenlabs.io/chdrhw58gq5h). This is an affiliate link: it costs you nothing extra and
+helps support this kit. You can also sign up at elevenlabs.io directly.
 
 Don't paste it into the chat. Narration costs ElevenLabs credits for the length of the script;
 unchanged paragraphs are reused when you edit the script, so you only pay for what changed.

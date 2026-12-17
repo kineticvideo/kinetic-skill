@@ -69,7 +69,9 @@ export async function setup(): Promise<string> {
   else
     lines.push(
       `• No ElevenLabs key: videos use the silent "fake" voice until you add one. For a real voiceover,\n` +
-        `  put ELEVENLABS_API_KEY=... in ${path.join(os.homedir(), ".kinetic", ".env")} (or a .env file in this folder).`,
+        `  put ELEVENLABS_API_KEY=... in ${path.join(os.homedir(), ".kinetic", ".env")} (or a .env file in this folder).\n` +
+        `  No ElevenLabs account yet? https://try.elevenlabs.io/chdrhw58gq5h\n` +
+        `  (affiliate link: costs you nothing extra and supports this kit; elevenlabs.io works too).`,
     );
 
   lines.push("", ready ? "Ready. Projects are saved in ./kinetic/projects/." : "Not ready yet: fix the ✗ items above.");

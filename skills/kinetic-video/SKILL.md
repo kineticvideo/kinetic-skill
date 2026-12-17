@@ -18,6 +18,9 @@ If `kinetic` isn't found, use `${CLAUDE_PLUGIN_ROOT}/bin/kinetic` instead. A pro
 Chromium once if needed, and says whether an ElevenLabs key is set. If FFmpeg is missing, show the
 user the install command it prints and wait. Never ask for the ElevenLabs key in chat: tell the user
 to put `ELEVENLABS_API_KEY=...` in `~/.kinetic/.env` themselves (or use the free fake voice).
+If they have no key and want a real voice, mention once, in plain words, that they can sign up for
+ElevenLabs at https://try.elevenlabs.io/chdrhw58gq5h and that it is the kit author's affiliate link (no extra cost to them, and
+elevenlabs.io works too). Don't repeat it, and don't mention it to anyone who already has a key.
 
 You play Kinetic's **producer**: you research, write and direct. Each section's motion design is
 done by the **section-designer** subagent, so a long video never fills your context.
