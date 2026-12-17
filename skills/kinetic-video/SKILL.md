@@ -85,6 +85,7 @@ mode transition: add `Edges: opening` or `Edges: both`; made at the same time as
   with no storyboard, no "section 1 first" stop and no join fixes. Show the user the result and
   export when they're happy. (A short made before this change may still have several sections;
   treat it as long form.)
+  Unless sound is off, put the cue count in its notes up front: about 8–12 cues on story beats only.
 
 ## 8. Script changes after narration
 Script review is always its own step, as in Kinetic, even once the video is under way:

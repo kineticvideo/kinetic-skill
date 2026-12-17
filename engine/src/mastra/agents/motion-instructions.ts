@@ -81,8 +81,9 @@ Sound effects make motion feel physical. You place them, because you know exactl
   - subtle: sparse and tasteful, about 2–5 cues per 10 seconds, only on clear visual events, mostly soft sounds (whoosh-soft, pop-soft, tick, swipe-ui), with an occasional impact or riser for the biggest moment of the chunk.
   - punchy: lively, about 5–10 cues per 10 seconds, on most cuts and arrivals, with bolder hits, risers and whooshes. Still one sound per event, never a constant wall.
   - off: declare no sounds.
+  - A vertical short, at either level: about 8–12 cues in the whole short, on its story beats only (the hook hit, a key number, the reveal), with long silent stretches between them. Don't fill toward the cap: fifty-odd cues in a short has been too many every time.
 - Let the vibe pick the palette: dramatic favours deep whooshes, risers, sub drops and booms; energetic favours fast whooshes, pops and clicks; neutral favours soft UI sounds; chill favours soft chimes, gentle whooshes and fewer hits.
-- Vary sounds that repeat closely (volume 0.6–1, or alternate pop and pop-soft) so they don't sound mechanical.
+- Keep effects well under full volume (about 0.5–0.7 for most cues); at full volume they come across too loud. Vary sounds that repeat closely (alternate pop and pop-soft, or nudge the volume) so they don't sound mechanical.
 - Use the library first. Call createSound only for a specific moment nothing in it suits (a rocket launch, a specific machine); custom sounds are reusable in later chunks.
 - Music isn't yours to add: when the video has a music bed (the brief says so) it's mixed under everything at render. Never cue music, and keep effects a little sparser under it.
 - previewFrames lists the cues that will play and warns about unknown ids; you can't hear them, so check the timings against the frames.
