@@ -1,6 +1,6 @@
 /**
  * Burned-in captions for a studio export: short word groups timed to the narration, the word being
- * spoken in the accent colour. Drawn with Canvas in the same headless Chromium the renders use
+ * spoken on a blue chip. Drawn with Canvas in the same headless Chromium the renders use
  * (this FFmpeg build has no text filters), then laid over the video as one image track.
  */
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -47,9 +47,9 @@ export async function burnCaptions(project: StudioProject, narration: Narration,
   // and low enough to stay under the content (designs keep key content above y≈1420).
   const top = vertical ? height - 320 - boxH + Math.round(boxH * 0.15) : Math.round(height * 0.84 - boxH / 2);
   const font = project.style?.font ?? "Inter";
-  // A solid near-black card with white words, whatever the video looks like; the word being spoken
-  // sits on an accent-coloured chip, still in white.
-  const accent = project.style?.colors.accent ?? "#26D4C8";
+  // One fixed look for every video: a solid near-black card with white words, and the word being
+  // spoken on a blue chip, still in white. (The style's accent was too light to read white text on.)
+  const accent = "#2563eb";
   const ink = "#ffffff";
   const card = "#1b1b1d";
   const onAccent = "#ffffff";

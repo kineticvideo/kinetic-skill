@@ -110,7 +110,9 @@ the graph goes up") counts as a script change: propose the new wording first.
 
 ## 9. Export
 When `status` says every section is rendered and the joins are clean:
-`kinetic export <id>`. The final MP4 lands in the project folder.
+`kinetic export <id>`. The final MP4 lands in the project folder. `"captions": true` in
+`project.json` burns in captions: white words on a dark card, the word being spoken on a blue chip
+(the same look in every video).
 
 ## The creator's own clips and images
 The creator can drop files into the project folder and ask for them in the video. Images:
