@@ -7,7 +7,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { FAST_3D } from "@/video/browser";
 import { motionInstructions } from "@/mastra/agents/motion-instructions";
 import { producerInstructions } from "@/mastra/agents/producer-instructions";
 import { storyboardInstructions } from "@/mastra/agents/storyboard-instructions";
@@ -71,7 +70,6 @@ You are working in Claude Code, not the Kinetic app. Where these rules name the 
 - "The brief attaches the frame" → the brief gives the handoff frame's file path: Read it to see it.
 - Finishing: once the final preview is clean, render the section (${CLI} render ${id} <section>), then save
   your summary with ${CLI} summary ${id} <section> "…" and return the same summary.
-- Real 3D (WebGL) on this computer: ${FAST_3D ? "fast, drawn by the graphics chip" : "slow, drawn without the graphics chip (about 20 seconds of rendering per second of video)"}.
 Never run narrate, export or anything else that costs money beyond what your brief asks.
 
 `;

@@ -125,9 +125,6 @@ them and mixes the narration with the section's sound cues, and the sections are
 film. Because `render` is a pure function of time, any frame can be previewed instantly, which is
 what lets the designer check its own work.
 
-A section can also use real 3D (WebGL). On a Mac the graphics chip draws it, so it renders quickly;
-on Windows and Linux it works but is slow. If 3D misbehaves on your Mac, set `KINETIC_GPU=off`.
-
 ## Licence
 
 [MIT](LICENSE)
