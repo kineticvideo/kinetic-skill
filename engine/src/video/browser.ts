@@ -62,21 +62,51 @@ async function limited<T>(page: Page, ms: number, what: string, work: Promise<T>
  */
 export const EVALUATE_SHIM = "globalThis.__name = globalThis.__name || ((fn) => fn);";
 
+const LAUNCH_ARGS = [
+  "--disable-dev-shm-usage",
+  "--font-render-hinting=none",
+  "--js-flags=--max-old-space-size=1536",
+  "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+  "--dns-prefetch-disable",
+];
+
+/**
+ * Headless Chromium draws WebGL on the CPU by default, about 50 times slower than the graphics chip.
+ * On a Mac, Metal does it. Elsewhere the default stays: 3D works, slowly. KINETIC_GPU=off turns it off.
+ */
+export const FAST_3D = process.platform === "darwin" && process.env.KINETIC_GPU !== "off";
+const GPU_ARGS = ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"];
+
+async function launch(): Promise<Browser> {
+  if (FAST_3D) {
+    const b = await chromium.launch({ headless: true, args: [...LAUNCH_ARGS, ...GPU_ARGS] }).catch(() => null);
+    if (b) {
+      if (await hasWebGL(b)) return b;
+      await b.close().catch(() => {});
+    }
+  }
+  return chromium.launch({ headless: true, args: LAUNCH_ARGS });
+}
+
+/** Whether 3D starts at all: a Mac without a usable graphics chip (a virtual machine) may have none. */
+async function hasWebGL(b: Browser): Promise<boolean> {
+  try {
+    const page = await b.newPage();
+    const ok = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"));
+    await page.close();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 /** One shared headless Chromium for previews, renders and article captures. */
 export function getBrowser(): Promise<Browser> {
   if (!g.__kineticBrowser) {
-    g.__kineticBrowser = chromium
-      .launch({ headless: true, args: [
-          "--disable-dev-shm-usage",
-          "--font-render-hinting=none",
-          "--js-flags=--max-old-space-size=1536",
-          "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
-          "--dns-prefetch-disable",
-        ], })
-      .then((b) => {
-        b.on("disconnected", () => (g.__kineticBrowser = undefined));
-        return b;
-      });
+    g.__kineticBrowser = launch().then((b) => {
+      b.on("disconnected", () => (g.__kineticBrowser = undefined));
+      return b;
+    });
     g.__kineticBrowser.catch(() => (g.__kineticBrowser = undefined));
   }
   return g.__kineticBrowser;
